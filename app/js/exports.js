@@ -298,17 +298,18 @@ export async function zipOf(files, name) {
 
 // Columns follow the input columns of the "Pieces" sheet in the MakerProof Kit.
 const CSV = {
-  en: { head: ['Code', 'Title', 'Type', 'Started', 'Finished', 'Materials', 'Technique', 'Hours', 'Edition', 'AI use', 'AI note', 'Production partner', 'Listing link', 'Materials photos', 'Design photos', 'In-progress photos', 'Hands & tools photos', 'Finished photos', 'Receipts', 'Material cost', 'Price', 'Journal seal'], ai: { none: 'None', text: 'Listing text only', design: 'Part of the design' } },
-  fr: { head: ['Code', 'Nom', 'Type', 'Début', 'Fin', 'Matières', 'Technique', 'Heures', 'Édition', 'Usage de l’IA', 'Précision IA', 'Partenaire de production', 'Lien de l’annonce', 'Photos matières', 'Photos croquis', 'Photos en cours', 'Photos mains et outils', 'Photos terminée', 'Achats', 'Coût matières', 'Prix', 'Sceau du journal'], ai: { none: 'Aucun', text: 'Texte de l’annonce', design: 'Partie du dessin' } }
+  en: { head: ['Code', 'Title', 'Type', 'Started', 'Finished', 'Materials', 'Technique', 'Hours', 'Edition', 'AI use', 'AI note', 'Production partner', 'Listing link', 'Materials photos', 'Design photos', 'In-progress photos', 'Hands & tools photos', 'Finished photos', 'Receipts', 'Journal seal'], of: 'of', ai: { none: 'None', text: 'Listing text only', design: 'Part of the design' } },
+  fr: { head: ['Code', 'Nom', 'Type', 'Début', 'Fin', 'Matières', 'Technique', 'Heures', 'Édition', 'Usage de l’IA', 'Précision IA', 'Partenaire de production', 'Lien de l’annonce', 'Photos matières', 'Photos croquis', 'Photos en cours', 'Photos mains et outils', 'Photos terminée', 'Achats', 'Sceau du journal'], of: 'sur', ai: { none: 'Aucun', text: 'Texte de l’annonce', design: 'Partie du dessin' } }
 };
 
 export function registerCsv(pieces, steps) {
   const l = getLang(), set = CSV[l] || CSV.en, sep = l === 'en' ? ',' : ';';
   const dec = x => x === '' || x == null ? '' : l === 'en' ? String(x) : String(x).replace('.', ',');
-  const cell = v => { let s = String(v ?? ''); if (/^[=@]/.test(s)) s = "'" + s; return /["\n\r;,]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
-  const rows = [...pieces].sort((a, b) => a.code.localeCompare(b.code)).map(p => {
+  const cell = v => { let s = String(v ?? ''); if (/^[=@+-]/.test(s)) s = "'" + s; return /["\n\r;,]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
+  const of = { es: 'de', de: 'von' }[l] || set.of, plain = x => String(x || '').replace(/^\s*(\d+)\s*\/\s*(\d+)\s*$/, `$1 ${of} $2`); // "1/1" would open as a date
+  const rows = [...pieces].sort((a, b) => a.code.localeCompare(b.code, undefined, { numeric: true })).map(p => {
     const { count } = tally(steps.filter(s => s.pieceId === p.id));
-    return [p.code, p.title, p.type, p.started, p.finished, p.materials, p.technique, dec(p.hours), p.edition, set.ai[p.ai || 'none'], p.aiNote, p.partner, p.listing, ...KINDS.map(k => count[k]), '', '', lastSeal(p)];
+    return [p.code, p.title, p.type, p.started, p.finished, p.materials, p.technique, dec(p.hours), plain(p.edition), set.ai[p.ai || 'none'], p.aiNote, p.partner, p.listing, ...KINDS.map(k => count[k]), lastSeal(p)];
   });
   const text = '\ufeff' + [set.head, ...rows].map(r => r.map(cell).join(sep)).join('\r\n') + '\r\n';
   return new File([text], `MakerProof_register_${today()}.csv`, { type: 'text/csv' });

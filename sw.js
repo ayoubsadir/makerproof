@@ -1,5 +1,5 @@
 // Keeps the app usable without internet. Change VERSION at each release.
-const VERSION = 'makerproof-1.0.0';
+const VERSION = 'makerproof-1.0.1';
 const FILES = [
   './app/', './app/app.css', './app/js/main.js', './app/js/store.js', './app/js/photo.js', './app/js/marks.js', './app/js/journal.js',
   './app/js/exports.js', './app/js/pdf.js', './app/js/zip.js', './app/js/i18n.js',
