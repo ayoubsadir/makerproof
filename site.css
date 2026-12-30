@@ -100,3 +100,18 @@ footer { padding-block: 54px 40px; display: grid; gap: 8px; }
   .two { grid-template-columns: 1fr 1fr 1fr; gap: 40px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .hit .mk { animation: none; } }
+/* guide */
+.why .more { margin-top: 22px; font-weight: 650; font-size: 1.1rem; }
+.why .more a { display: inline-block; padding: 6px 0; }
+.guide h1 { font-size: clamp(2.2rem, 5.6vw, 3.7rem); line-height: 1.03; max-width: 16em; }
+.guide .intro { padding-block: 26px 0; }
+.dots { list-style: disc; padding-left: 1.2em; margin-top: 10px; display: grid; gap: 6px; }
+.dots li::marker, .twelve li::marker { color: var(--brass-dark); }
+.dots.big { margin-top: 18px; gap: 10px; max-width: 46em; font-size: 1.12rem; }
+.twelve { margin-top: 22px; padding-left: 1.7em; display: grid; gap: 10px 44px; }
+.twelve li { padding-left: 4px; }
+.twelve li::marker { font-weight: 740; }
+@media (min-width: 760px) { .twelve { grid-template-columns: 1fr 1fr; grid-template-rows: repeat(6, auto); grid-auto-flow: column; } }
+@media (min-width: 900px) { .guide .twelve { grid-column: 2; margin-top: 0; } }
+@media (min-width: 900px) { .guide .limits:has(.twelve) h2 { grid-row: 1 / span 2; } }
+@media (prefers-color-scheme: dark) { .dots li::marker, .twelve li::marker, .two li::marker { color: var(--brass); } }
