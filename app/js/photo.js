@@ -123,11 +123,14 @@ export async function readVideo(file) {
   try {
     await new Promise((ok, no) => {
       const stop = setTimeout(() => no(new Error('type')), 15000);
-      v.onloadeddata = () => { clearTimeout(stop); ok(); };
+      v.onloadedmetadata = () => { clearTimeout(stop); ok(); };
       v.onerror = () => { clearTimeout(stop); no(new Error('type')); };
       v.src = url;
+      v.load();
     });
     if (Number.isFinite(v.duration) && v.duration > MAX_VIDEO_SECONDS) throw new Error('video-size');
+    // Safari on iPhone loads no picture until playback is asked for.
+    if (v.readyState < 2) await Promise.race([v.play().then(() => v.pause(), () => {}), new Promise(ok => setTimeout(ok, 2000))]);
     await new Promise(ok => {
       const go = setTimeout(ok, 3000);
       v.onseeked = () => { clearTimeout(go); ok(); };
