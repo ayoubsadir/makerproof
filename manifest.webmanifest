@@ -1,0 +1,19 @@
+{
+  "id": "/makerproof/app/",
+  "name": "MakerProof",
+  "short_name": "MakerProof",
+  "description": "Photograph each step of making a handmade piece and get a dated making record as a PDF. Free, offline, no account.",
+  "start_url": "./app/",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#E6ECEA",
+  "theme_color": "#E6ECEA",
+  "categories": ["productivity", "photo", "business"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [{ "name": "MakerProof", "url": "./app/", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }]
+}
